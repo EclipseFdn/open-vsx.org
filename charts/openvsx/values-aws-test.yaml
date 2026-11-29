@@ -15,6 +15,9 @@ name: &name open-vsx-org
 environment: &environment test
 platform: &platform eks
 namespace: &namespace open-vsx-org-test
+# Spring profile name. Not "test": the server's SearchConfig is @Profile("!test"), so that
+# profile drops the Elasticsearch client config and the app connects to localhost:9200.
+springProfile: aws-test
 host: test.open-vsx.org
 
 replicaCount: 2
