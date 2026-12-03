@@ -96,13 +96,19 @@ ovsx:
       enforced: true
 
     similarity:
-      enabled: true
+      enabled: false                       # deprecated, superseded by name-similarity
       enforced: false
       similarity-threshold: 0.2            # Min 20% name difference allowed
       skip-if-publisher-verified: false    # Do not skip checks for verified publishers
       only-protect-verified-names: false
       allow-similarity-to-own-names: true  # Skip checks against extensions in namespaces owned by the same publisher
       only-check-new-extensions: true      # Skip checks for extension with existing versions, applies similarity checks only to new extensions
+
+    # Trigram name check for the name squatting dashboard; flags only, as it runs after publication
+    name-similarity:
+      enabled: true
+      enforced: false
+      required: false
 
     secret-detection:
       enabled: true
