@@ -1,7 +1,7 @@
 name: "Release on Demand (ROD) Request"
 description: Standardized production deployment request and execution playbook for Dev and SRE teams.
 title: "[ROD]: "
-labels: ["release-request", "production-deployment", "team:sre", "wg:Open VSX"]
+labels: ["release-request", "team:sre", "team:it"]
 assignees:
   - "manpreetkaur-arch"
   - "skettkepalli"
