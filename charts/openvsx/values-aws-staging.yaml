@@ -12,12 +12,6 @@ esReplicaCount: 3
 # Must exceed the ALB deregistration_delay of 30s set in ingress annotations below.
 preStopDelaySeconds: 35
 
-# Enables templates/hpa-postgresql.yaml — HPA on the in-cluster postgresql-ha
-# StatefulSet (3..9 replicas, CPU 60%). aws-staging has postgresql-ha; aws-production
-# uses RDS so this stays unset there.
-autoscaling:
-  enabled: true
-
 keda:
   enabled: true
   clusterName: eks-staging-openvsx
@@ -164,8 +158,9 @@ resources:
 es:
   # Spring Boot 4 bundles the 9.x ES Java client, which cannot talk to an 8.x server.
   version: "9.2.8"
+  # No karpenter.sh/do-not-disrupt: it turns expiry drains into PDB-bypassing force-deletes
+  # at the terminationGracePeriod deadline. The ES PDB (templates/pdb.yaml) handles drains.
   podAnnotations:
-    "karpenter.sh/do-not-disrupt": "true"
     "cluster-autoscaler.kubernetes.io/safe-to-evict": "false"
   java_opts: -Xms1g -Xmx1g -Dlog4j2.formatMsgNoLookups=true
   resources:
@@ -244,12 +239,31 @@ postgresql-ha:
       limits:
         cpu: "2"
         memory: "4Gi"
+    # Fixed size: must match externalSecrets.postgresReplicas (JDBC host list).
+    replicaCount: 3
+    # repmgr needs 2 of 3 to promote; never allow voluntary disruption below that.
     pdb:
       create: true
-      minAvailable: 1
-    podAnnotations:
-      "karpenter.sh/do-not-disrupt": "true"
-      "cluster-autoscaler.kubernetes.io/safe-to-evict": "false"
+      minAvailable: 2
+    # No karpenter.sh/do-not-disrupt: on node expiry Karpenter skips such pods, then
+    # force-deletes them at the terminationGracePeriod deadline, bypassing the PDB. Without
+    # it, drains go through the eviction API and the PDB above is respected.
+    # Spot interruptions (2 min notice) ignore the PDB, so keep the DB on the on-demand
+    # general-purpose NodePool.
+    nodeSelector:
+      karpenter.sh/capacity-type: on-demand
+    podAntiAffinityPreset: hard
+    # Zone spread is ScheduleAnyway, not DoNotSchedule: the gp3 PVs are zone-pinned
+    # (pods 0 and 2 both have volumes in eu-central-1a), so a hard constraint would leave
+    # a pod Pending forever. Moving a replica to another zone needs a manual PVC rebuild.
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/instance: '{{ .Release.Name }}'
+            app.kubernetes.io/component: postgresql
   pgpool:
     replicaCount: 0
     # sr-check-password is mounted on the postgresql pods even at replicaCount 0; pin it too.
