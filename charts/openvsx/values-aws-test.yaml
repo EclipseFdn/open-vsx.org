@@ -137,8 +137,6 @@ es:
   version: "9.2.8"
   # No karpenter.sh/do-not-disrupt: it turns expiry drains into PDB-bypassing force-deletes
   # at the terminationGracePeriod deadline. The ES PDB (templates/pdb.yaml) handles drains.
-  podAnnotations:
-    "cluster-autoscaler.kubernetes.io/safe-to-evict": "false"
   java_opts: -Xms1g -Xmx1g -Dlog4j2.formatMsgNoLookups=true
   resources:
     limits:
