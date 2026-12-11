@@ -32,15 +32,21 @@ If you want to refute a previously granted ownership, please comment on the corr
 
 ## Getting started
 
-Enable Yarn, install dependencies start a dev server:
+This repository contains deployment configuration and customizations, not a standalone
+frontend source tree. The Docker image is a wrapper around the prebuilt
+`ghcr.io/eclipsefdn/openvsx-website-release` image selected by `WEBSITE_IMAGE_TAG`
+in the [Dockerfile](Dockerfile).
+
+Build the image locally with Docker:
 
 ```bash
-cd website
-corepack enable
-corepack prepare yarn@stable --activate
-yarn install --immutable
-yarn dev
+docker build --pull -t openvsx-website:local .
 ```
+
+For application development against the Open VSX server and web UI, use the
+[eclipse/openvsx](https://github.com/eclipse/openvsx) repository. Deployments in this
+repository are managed with Helm through [`kubernetes/helm-deploy.sh`](kubernetes/helm-deploy.sh);
+see [`kubernetes/README.md`](kubernetes/README.md) for the supported environments.
 
 ## Contributing
 
