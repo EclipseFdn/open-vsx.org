@@ -12,6 +12,14 @@ Deploys to the EKS staging cluster (`eks-staging-openvsx`) in the `open-vsx-org-
 ./helm-deploy.sh aws-test <docker_image_tag>
 ```
 
+## How to deploy aws-production instance for a given image?
+
+Deploys to the EKS production cluster in the `open-vsx-org` namespace.
+
+```bash
+./helm-deploy.sh aws-production <docker_image_tag>
+```
+
 ## How to deploy staging instance for a given image?
 
 ```bash
@@ -78,4 +86,5 @@ and the app's analytics calls then fail password auth. Change the database first
 ## Dependencies
 
 * bash 4
-* [Helm](https://https://helm.sh/)
+* [Helm](https://helm.sh/)
+* [kubectl](https://kubernetes.io/docs/reference/kubectl/)
