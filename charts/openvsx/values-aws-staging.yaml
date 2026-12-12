@@ -251,13 +251,20 @@ postgresql-ha:
     nodeSelector:
       karpenter.sh/capacity-type: on-demand
     podAntiAffinityPreset: hard
-    # Zone spread is ScheduleAnyway, not DoNotSchedule: the gp3 PVs are zone-pinned
-    # (pods 0 and 2 both have volumes in eu-central-1a), so a hard constraint would leave
-    # a pod Pending forever. Moving a replica to another zone needs a manual PVC rebuild.
+    # Hard zone spread, one replica per zone. The gp3 PVs are zone-pinned (0=1a, 1=1c, 2=1b
+    # after pod 2's PVC was rebuilt into 1b on 2026-12-12), so a restarting pod always fits
+    # in its own zone. If a PVC is ever rebuilt, check zones stay one-per-zone, or this
+    # can leave a pod Pending.
+    # minDomains: 3 — require 3 zones even if one has no eligible node right now (Karpenter
+    #   then provisions there), instead of silently spreading over the zones that do.
+    # nodeAffinityPolicy: Ignore — count every postgres pod, not only those on nodes that
+    #   match this pod's nodeSelector; otherwise pods still on other capacity are invisible.
     topologySpreadConstraints:
       - maxSkew: 1
+        minDomains: 3
+        nodeAffinityPolicy: Ignore
         topologyKey: topology.kubernetes.io/zone
-        whenUnsatisfiable: ScheduleAnyway
+        whenUnsatisfiable: DoNotSchedule
         labelSelector:
           matchLabels:
             app.kubernetes.io/instance: '{{ .Release.Name }}'
