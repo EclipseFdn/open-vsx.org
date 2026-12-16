@@ -6,6 +6,8 @@
 # module's configuration/mail-templates - nothing left to build here.
 #
 # bump to deploy a newer openvsx-ef build
-ARG WEBSITE_IMAGE_TAG=v1.5.0-ef.1
+# TODO: snapshot of openvsx-ef main (#169, edge preflight) for aws-test only; switch back to a
+# openvsx-website-release tag before this reaches aws-main.
+ARG WEBSITE_IMAGE_TAG=b0fc017
 
-FROM ghcr.io/eclipsefdn/openvsx-website-release:${WEBSITE_IMAGE_TAG}
+FROM ghcr.io/eclipsefdn/openvsx-website-snapshot:${WEBSITE_IMAGE_TAG}

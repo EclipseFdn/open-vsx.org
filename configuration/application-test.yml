@@ -59,6 +59,16 @@ ovsx:
     # for internal requests from within the cluster check first if "X-Forwarded-For" is set, otherwise use the remote addr.
     # jetty seems to return "[127.0.0.1]" as remote addr in some cases, need to investigate why this is happening
     ip-address-function: '(getHeader("X-Fastly-Real-IP")?: getHeader("X-Real-IP")?: getHeader("X-Forwarded-For")?: getRemoteAddr()).split(",")[0].trim()'
+    # Fastly Compute edge rate limiting (fastly/DEPLOYMENT.md in openvsx-ef). Non-secret IDs only:
+    # enabled, shared-secret and fastly-api-token come from external-secrets.yaml, on with
+    # externalSecrets.fastlyEdge; on-prem test shares this profile and keeps it off.
+    fastly-edge:
+      # Compute service "OpenVSX Compute Test" (`fastly service list`)
+      service-id: P7OJEhrjELoj2AyQnUCF1Q
+      # store openvsx_test_edge_blocks_kv (`fastly kv-store list`)
+      kv-store-id: 59f7i94ekttye33dyq358j
+      # CDN services "OpenVSX Application Test" and "OpenVSX Content Test" (since v1.5.0-ef.2)
+      logging-service-ids: btBLMbXPPVylt2RTTUXJE9,GzOOId1I33R3cQsDaFHcug
     #usage-stats:
     #  job-schedule: '0 */5 * * * *'
     #  daily-job-schedule: '0 */5 * * * *'

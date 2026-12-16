@@ -7,9 +7,10 @@
 #
 # Prerequisites that live outside this repo (tf-resources / AWS console):
 #   - Secrets Manager: openvsx/test/{elasticache,oauth,mail,grafana-cloud,argus,postgresql}
+#     (+ openvsx/test/fastly-edge for externalSecrets.fastlyEdge)
 #   - IAM role openvsx-app-test, trust subject system:serviceaccount:open-vsx-org-test:openvsx
 #   - S3 buckets openvsxorgtest + fastlyopenvsxorgtest
-#   - ACM cert covering test.open-vsx.org, DNS for test.open-vsx.org
+#   - ACM cert covering test.open-vsx.org, DNS for test.open-vsx.org + test-origin.open-vsx.org
 
 name: &name open-vsx-org
 environment: &environment test
@@ -55,6 +56,8 @@ externalSecrets:
   refreshInterval: 1h
   fastlyLogsBucket: "fastlyopenvsxorgtest"
   storageBucket: "openvsxorgtest"
+  # Fastly edge rate limiting; needs SM openvsx/test/fastly-edge (shared_secret, api_token).
+  fastlyEdge: true
   elasticsearchClearOnStart: false
   elasticsearchPasswordFromEck: true
   # In-cluster Postgres (same model as aws-staging). Host follows the "test" helm release name.
