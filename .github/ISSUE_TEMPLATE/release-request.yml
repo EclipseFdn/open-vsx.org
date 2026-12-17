@@ -37,8 +37,9 @@ body:
       label: Business Impact & Expected Downtime
       description: Select whether this deployment requires an active maintenance window with downtime.
       options:
-        - "No downtime expected (Zero-downtime rolling update)"
         - "Downtime expected (Requires active maintenance window)"
+        - "Includes Database migrations (Requires active maintenance window)"
+        - "No downtime expected (Zero-downtime rolling update)"
     validations:
       required: true
 
