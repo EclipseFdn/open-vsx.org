@@ -9,18 +9,18 @@ body:
         Our objective with the **Open VSX** Namespace approval process is to provide an open and transparent process
         and set of records (issues) to document requests, processing and approval of **Open VSX** namespace ownership.
 
-        A further goal is ensure the publishers and extensions are legitimate, do not misrepresent themselves and do
+        A further goal is to ensure the publishers and extensions are legitimate, do not misrepresent themselves and do
         not introduce confusion between extensions published on the VS Code Marketplace and the **Open VSX** Registry.
 
         To those ends, please do the following:
         1. Enter the namespace you're looking to claim.
-        2. Place a checkmark to indicate that the namespace is not currently owned. (verify by a search on [open-vsx.org](https://open-vsx.org))
-        2. Place a checkmark to indicate that you have at least 12 months of public GitHub history.
-        3. Consider the four options for validating your namespace claim, starting with option 1. Place
+        2. Place a checkmark to indicate that the namespace is not currently owned (verify by a search on [open-vsx.org](https://open-vsx.org)).
+        3. Place a checkmark to indicate that you have at least 12 months of public GitHub history.
+        4. Consider the four options for validating your namespace claim, starting with option 1. Place
         a checkmark on the option that best fits your situation.
-        4. Under the option you have selected, place a checkmark on the entry you will use to validate your
+        5. Under the option you have selected, place a checkmark on the entry you will use to validate your
         claim.
-        5. If you are required to provide additional information such as a commit URl or domain name, please provide
+        6. If you are required to provide additional information such as a commit URL or domain name, please provide
         that in the "Claim Evidence" section at the bottom. If you fail to do so, your request will not be approved.
   - type: input
     id: namespace
@@ -57,7 +57,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        __Chose one of the following:__
+        __Choose one of the following:__
         - [ ] The extension repo, public or private, is owned by the GitHub ID making this request (same org)
         - [ ] Otherwise, provide the URL of a commit in the extension's public repo by the GitHub ID making this request
   - type: markdown
@@ -75,11 +75,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        __Chose one of the following:__
-        - [ ] Provide Open VSX administrator ID (`46461f8e-a0a8-6de8-9186-8ac72e28656d`) temporary reader access to the VS Code Marketplace Publisher Account. (Be sure to revoke the reader permission once request has closed)
+        __Choose one of the following:__
+        - [ ] Provide Open VSX administrator ID (`46461f8e-a0a8-6de8-9186-8ac72e28656d`) temporary reader access to the VS Code Marketplace Publisher Account. (Be sure to revoke the reader permission once the request has closed.)
         - [ ] If the namespace matches your domain name, define a TXT record in your DNS, listing the URL to this issue and provide the domain/subdomain of the TXT record
-        - [ ] If the namespace matches your domain name, send an email to [openvsx@eclipse-foundation.org](mailto:openvsx@eclipse-foundation.org) from an email account with a domain name that matches the namespace and provide the
-        domain/subdomain of the email account.
+        - [ ] If the namespace matches your domain name, send an email to [openvsx@eclipse-foundation.org](mailto:openvsx@eclipse-foundation.org) from an email account with a domain name that matches the namespace and provide the domain/subdomain of the email account.
   - type: markdown
     attributes:
       value: |
@@ -95,11 +94,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        __Chose one of the following:__
+        __Choose one of the following:__
         - [ ] The namespace matches the GitHub ID making this request
         - [ ] If the namespace matches your domain name, define a TXT record in your DNS, listing the URL to this issue and provide the domain/subdomain of the TXT record
-        - [ ] If the namespace matches your domain name, send an email to [openvsx@eclipse-foundation.org](mailto:openvsx@eclipse-foundation.org) from an email account with a domain name that matches the namespace and provide the
-        domain/subdomain of the email account.
+        - [ ] If the namespace matches your domain name, send an email to [openvsx@eclipse-foundation.org](mailto:openvsx@eclipse-foundation.org) from an email account with a domain name that matches the namespace and provide the domain/subdomain of the email account.
   - type: markdown
     attributes:
       value: |
@@ -118,6 +116,6 @@ body:
         ***
   - type: textarea
     attributes:
-      label: Claim evidence
-      value: |
+      label: Claim Evidence
+      placeholder: |
         Provide the requested information (commit URL or domain/subdomain) or a justification for granting ownership of the namespace.
